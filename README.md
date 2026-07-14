@@ -8,6 +8,24 @@
 
 RSS Reader is a Dify tool plugin that fetches RSS or Atom feeds and returns a normalized article list.
 
+### Source Repository
+
+https://github.com/Remywwo/rss-reader
+
+### Setup
+
+1. Install the plugin in Dify from the packaged `.difypkg` file or from the Dify Marketplace after approval.
+2. Add the RSS Reader tool to an application or workflow.
+3. Provide a public RSS or Atom feed URL when invoking the tool.
+
+No API key, account, or plugin credential is required.
+
+### Connection Requirements
+
+The Dify runtime must be able to make outbound `http` or `https` requests to the RSS or Atom feed URL supplied by the user.
+
+Private, loopback, link-local, reserved, multicast, and unspecified IP addresses are rejected to reduce SSRF risk.
+
 ### Parameters
 
 - `feed_url`: Required public RSS or Atom feed URL.
@@ -25,6 +43,14 @@ The tool also declares `articles` in `output_schema`, so Dify workflows can use 
 ### Security
 
 Only `http` and `https` URLs are accepted. URLs resolving to private, loopback, link-local, reserved, multicast, or unspecified IP addresses are blocked to reduce SSRF risk.
+
+### Compatibility and Limitations
+
+- Designed for Dify Community Edition and Dify Cloud plugin runtimes.
+- No platform-specific limitation is known.
+- Feed availability, response time, and returned article metadata depend on the remote feed server.
+- Redirects are not followed.
+- Feed responses larger than 2 MB are rejected.
 
 ### Debugging
 
