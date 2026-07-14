@@ -1,0 +1,98 @@
+identity:
+  name: "rss-reader"
+  author: "remywwo"
+  label:
+    en_US: "Read RSS Feed"
+    zh_Hans: "读取 RSS 订阅"
+    pt_BR: "Read RSS Feed"
+    ja_JP: "Read RSS Feed"
+description:
+  human:
+    en_US: "Fetch news article lists from RSS or Atom feed URLs."
+    zh_Hans: "通过 RSS 或 Atom 订阅链接获取新闻资讯文章列表。"
+    pt_BR: "Fetch news article lists from RSS or Atom feed URLs."
+    ja_JP: "Fetch news article lists from RSS or Atom feed URLs."
+  llm: "Fetch and parse an RSS or Atom feed URL, returning feed metadata and a normalized list of news articles with title, link, summary, author, published time, id, and categories."
+parameters:
+  - name: feed_url
+    type: string
+    required: true
+    label:
+      en_US: RSS Feed URL
+      zh_Hans: RSS 订阅链接
+      pt_BR: RSS Feed URL
+      ja_JP: RSS Feed URL
+    human_description:
+      en_US: "The RSS or Atom feed URL to fetch."
+      zh_Hans: "要获取的 RSS 或 Atom 订阅链接。"
+      pt_BR: "The RSS or Atom feed URL to fetch."
+      ja_JP: "The RSS or Atom feed URL to fetch."
+    llm_description: "A public RSS or Atom feed URL. Only http and https URLs are supported."
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: Article Limit
+      zh_Hans: 文章数量
+      pt_BR: Article Limit
+      ja_JP: Article Limit
+    human_description:
+      en_US: "Maximum number of articles to return. Defaults to 30, max 50."
+      zh_Hans: "最多返回的文章数量。默认 30，最大 50。"
+      pt_BR: "Maximum number of articles to return. Defaults to 30, max 50."
+      ja_JP: "Maximum number of articles to return. Defaults to 30, max 50."
+    llm_description: "Maximum number of articles to return. Defaults to 30 and is capped at 50."
+    form: llm
+  - name: include_summary
+    type: boolean
+    required: false
+    label:
+      en_US: Include Summary
+      zh_Hans: 包含摘要
+      pt_BR: Include Summary
+      ja_JP: Include Summary
+    human_description:
+      en_US: "Whether to include article summaries or descriptions. Defaults to true."
+      zh_Hans: "是否包含文章摘要或描述。默认包含。"
+      pt_BR: "Whether to include article summaries or descriptions. Defaults to true."
+      ja_JP: "Whether to include article summaries or descriptions. Defaults to true."
+    llm_description: "Whether to include article summaries. Defaults to true. Set to false to omit summary text from articles."
+    form: llm
+output_schema:
+  type: object
+  properties:
+    articles:
+      type: array
+      description: "The normalized article list parsed from the RSS or Atom feed."
+      items:
+        type: object
+        properties:
+          title:
+            type: string
+            description: "Article title."
+          link:
+            type: string
+            description: "Article URL."
+          published:
+            type: string
+            description: "Article published or updated time from the feed."
+          author:
+            type: string
+            description: "Article author if provided by the feed."
+          id:
+            type: string
+            description: "Article unique ID or GUID if provided by the feed."
+          categories:
+            type: array
+            description: "Article categories or tags."
+            items:
+              type: string
+          summary:
+            type: string
+            description: "Article summary or description when include_summary is true."
+  required:
+    - articles
+extra:
+  python:
+    source: tools/rss-reader.py

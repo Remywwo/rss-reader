@@ -1,0 +1,35 @@
+version: 0.0.1
+type: plugin
+author: remywwo
+name: rss-reader
+label:
+  en_US: RSS Reader
+  ja_JP: RSS Reader
+  zh_Hans: RSS 阅读器
+  pt_BR: RSS Reader
+description:
+  en_US: Fetch news article lists from RSS or Atom feed URLs.
+  ja_JP: Fetch news article lists from RSS or Atom feed URLs.
+  zh_Hans: 通过 RSS 或 Atom 订阅链接获取新闻资讯文章列表。
+  pt_BR: Fetch news article lists from RSS or Atom feed URLs.
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/rss-reader.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-07-14T16:40:48.116904+08:00
+privacy: PRIVACY.md
+verified: false
